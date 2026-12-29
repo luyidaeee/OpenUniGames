@@ -81,6 +81,7 @@ public sealed partial class CampusVisit
                     else EventPage();
                     break;
                 case Page.Pause: Pause(); break;
+                case Page.Recess: recess.Draw(); break;
             }
         }
         finally { ui.End(); }
@@ -175,6 +176,7 @@ public sealed partial class CampusVisit
         CampusDoor.PaintTab(ui);
         rig.LookMode.Badge(ui,voyage.Riding);
         desk.DrawMode(entered);
+        if (ShowRecess) recess.Badge(AtGame,goingToGame,Here,eye);
         if (sheet.directory!=null && !voyage.Riding) DirectoryHud();
         if (sheet.guide!=null && !voyage.Riding) ScutDirectoryHud();
         if (note!=null && !voyage.Riding && jump<=0)

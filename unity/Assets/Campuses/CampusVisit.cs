@@ -23,7 +23,7 @@ public sealed partial class CampusVisit : MonoBehaviour
 
     readonly Wardrobe wardrobe=new();
     CampusSupper supper;
-    enum Page { Walking, Supper, Outfit, Map, Reading, Floors, Activities, Event, ActivityDone, Album, Campuses, Travel, Pause, Leaving, ScutAlbum, ScutShuttle }
+    enum Page { Walking, Supper, Outfit, Map, Reading, Floors, Activities, Event, ActivityDone, Album, Campuses, Travel, Pause, Leaving, ScutAlbum, ScutShuttle, Recess }
     CampusSheet sheet;
     CampusWalk spec;
     CampusArchive archive;
@@ -123,6 +123,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         voyage=new ExploreVoyage(transform,trail,sky,null,flight,pass,Tell,sound.Turn,sound.Lift);
         desk=new TravelDesk(ui,pass,voyage);
         supper=new CampusSupper(transform,eye,trail,sheet);
+        recess=RecessGame.Bind(sheet,ui,sound);
         voyage.Resume(Data.passage,sheet.edition==Data.edition);
         trim=new EntranceDetails(settings.trimRange);
         LetterSigns();
@@ -299,6 +300,7 @@ public sealed partial class CampusVisit : MonoBehaviour
                     keys.eKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame)) Turn(Page.Walking);
                 break;
             case Page.Pause: PauseInput(keys); break;
+            case Page.Recess: RecessInput(keys); break;
         }
         sound.Mix(Data.audio,Data.audio,Data.audio,room!=null,page!=Page.Walking,Time.unscaledDeltaTime);
         if (dirty && Time.unscaledTime>=nextSave) Save();
@@ -374,6 +376,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         until=0;
         supper.Stop();
         if (!voyage.Choose((ExploreRide)request,rig.Bearing)) return;
+        goingToGame=false;
         target=null;
         dirty=true;
         sound.Turn();
@@ -406,6 +409,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         {
             if (!trail.Aim(site.Door)) { Tell(W.blocked); return; }
         }
+        goingToGame=false;
         followRoad=!voyage.Riding && sheet.name==CampusDoor.Ncut;
         target=site;
         until=0;
@@ -490,8 +494,10 @@ public sealed partial class CampusVisit : MonoBehaviour
                 return;
             }
         }
+        if (RequestRecess(k,hudMouse)) return;
         if(supper.Request(ui,k,mouse))
         {
+            goingToGame=false;
             supper.Show(voyage.Riding||voyage.Busy||jump>0);
             Turn(Page.Supper);
             return;
@@ -612,9 +618,10 @@ public sealed partial class CampusVisit : MonoBehaviour
         }
         FaceRoad(dt);
         trail.Step(rig.Direction(d),gait*dt);
-        if (!trail.Moving) target=null;
         dirty|=Here!=before;
         Frame(Here-before,dt);
+        CheckRecessWalk();
+        if (!trail.Moving) target=null;
         if(supper.Step(trail.Moving,Here-before))Turn(Page.Supper);
     }
 
@@ -691,10 +698,12 @@ public sealed partial class CampusVisit : MonoBehaviour
     void OnApplicationFocus(bool focused)
     {
         if (ready && !focused && page==Page.Walking) Turn(Page.Pause);
+        if (ready && !focused && page==Page.Recess) recess.Pause();
     }
 
     void OnApplicationPause(bool paused)
     {
+        if (paused && ready && page==Page.Recess) recess.Pause();
         if (paused && ready && page==Page.Walking && rig.LookMode.Enabled) Turn(Page.Pause);
         else if (paused && ready) Save();
     }
@@ -834,6 +843,7 @@ public sealed partial class CampusVisit : MonoBehaviour
     void ApplyVoiceAction(string action)
     {
         if (string.IsNullOrWhiteSpace(action)) return;
+        if (page==Page.Recess) { if (action=="pause_or_back") recess.Pause(); return; }
         switch (action)
         {
             case "cycle_sky":
