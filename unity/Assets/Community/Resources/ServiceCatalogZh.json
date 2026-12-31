@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/sangcodex/OpenUniGames",
   "defaultBranch": "dev",
-  "revision": 14,
+  "revision": 15,
   "services": [
     {
       "id": "xiasha",
@@ -318,6 +318,26 @@
       "description": "从北门绕过古松园，穿过毓秀园月亮门，再到图书馆。",
       "highlights": "古松园   /   毓秀园   /   博远桥",
       "art": "Dunpin"
+    },
+    {
+      "id": "sufe",
+      "school": "上海财经大学",
+      "schoolId": "sufe",
+      "region": 0,
+      "campus": "主校区",
+      "scene": "Sufe",
+      "repository": "https://github.com/luyidaeee/OpenUniGames",
+      "branch": "campus/sufe",
+      "path": "Packs-v3/sufe.json",
+      "maintenance": "维护国定路、武川路与武东路的迎新漫步和纸印。",
+      "since": 15,
+      "modes": [
+        "Explore"
+      ],
+      "download": true,
+      "description": "从国定路走到英贤图书馆。按 9 打开一日账本，替旧借书卡找新家。",
+      "highlights": "育衡楼   /   英贤图书馆   /   田径运动场",
+      "art": "Yuheng"
     }
   ],
   "schema": 3,

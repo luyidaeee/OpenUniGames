@@ -43,6 +43,19 @@ internal sealed partial class CampusMap
     Vector2 Project(Vector3 p) => print.center+
         new Vector2(p.x-bounds.center.x,bounds.center.z-p.z)*scale;
 
+    static readonly Rect Residences=new(342,49,131,44), Colleges=new(483,49,131,44);
+    const int DormList=4, CollegeList=5;
+    static readonly string[] CollegeIds={
+        "Computing","InfoMgmt","DataScience","Stats","Digital","Account","AccountingAnnex",
+        "Finance","FinancePublic","Economy","Business","Law","Languages","Public",
+        "Alumni","Media","Marxism","Venture","Culture"
+    };
+
+    // Three sites predate the dormitory index. Keep their saved IDs.
+    static string DormKey(Site site) => site.id switch {
+        "Eighteen"=>"Dorm18", "EastYard"=>"Dorm19", "NorthLane"=>"Dorm20", _=>site.id
+    };
+
     internal void Open(Vector3 here)
     {
         Book.Close();
@@ -60,7 +73,9 @@ internal sealed partial class CampusMap
         float best=float.PositiveInfinity;
         foreach (var site in sheet.sites)
         {
-            if (region>0 && site.zone!=region-1) continue;
+            if (region==DormList && site.form!="dorm" ||
+                region==CollegeList && System.Array.IndexOf(CollegeIds,site.id)<0 ||
+                region>0 && region<DormList && site.zone!=region-1) continue;
             if (region>0)
             {
                 if (list.Count==0) bounds=new Bounds(site.Door,Vector3.zero);
@@ -70,6 +85,14 @@ internal sealed partial class CampusMap
             float d=site==select?-1:(site.Door-location).sqrMagnitude;
             if (d<best) { index=list.Count; best=d; }
             list.Add(site);
+        }
+        if (region==DormList || region==CollegeList)
+        {
+            if (region==DormList)
+                list.Sort((a,b)=>string.CompareOrdinal(DormKey(a),DormKey(b)));
+            else
+                list.Sort((a,b)=>System.Array.IndexOf(CollegeIds,a.id).CompareTo(System.Array.IndexOf(CollegeIds,b.id)));
+            index=Max(0,list.IndexOf(select));
         }
         if (region>0)
         {
@@ -213,6 +236,13 @@ internal sealed partial class CampusMap
             Book.Show(Selected);
             return null;
         }
+        if (sheet.name=="Sufe")
+        {
+            if (ui.Hit(Residences) || k!=null && k.lKey.wasPressedThisFrame)
+                { Focus(region==DormList?0:DormList,Selected); return null; }
+            if (ui.Hit(Colleges) || k!=null && k.kKey.wasPressedThisFrame)
+                { Focus(region==CollegeList?0:CollegeList,Selected); return null; }
+        }
         for(int i=0;i<4;i++)
             if (ui.Hit(Zone(i))) { Focus(i,Selected); return null; }
         if (k!=null)
@@ -220,7 +250,7 @@ internal sealed partial class CampusMap
             bool left=k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame;
             if (left || k.rightArrowKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame)
             {
-                Focus((region+(left?3:1))%4,Selected);
+                Focus(((region>=DormList?0:region)+(left?3:1))%4,Selected);
                 return null;
             }
             if (k.upArrowKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame)
@@ -257,6 +287,11 @@ internal sealed partial class CampusMap
         ui.Tab(new Rect(27,29,1226,662),PaperWhite);
         ui.Box(new Rect(27,29,10,662),Seal);
         ui.Text(sheet.title+"   /   "+w.map,new Rect(59,46,620,50),26,Navy,TextAnchor.MiddleLeft);
+        if (sheet.name=="Sufe")
+        {
+            ui.Button("宿舍  L",Residences,region==DormList,17);
+            ui.Button("院楼  K",Colleges,region==CollegeList,17);
+        }
         Book.PaintTab(ui);
         ui.Button(w.returning,Close);
         for (int i=0;i<4;i++) ui.Button(i==0?w.overview:sheet.regions[i-1],Zone(i),region==i,17);

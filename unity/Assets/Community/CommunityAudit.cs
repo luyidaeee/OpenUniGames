@@ -132,12 +132,32 @@ public partial class Letter
             Check(new ExploreArchive(prefix).Last==null && PlayerPrefs.HasKey(keys[2]) && PlayerPrefs.HasKey(keys[5]) &&
                 before==File.ReadAllText(card) && story.LoadTravel(true).stage==7,"map removal and legacy receipts");
             CampusServices.Refresh();
-            Check(CampusServices.Count==16 && CampusServices.Count==CampusDoor.Scenes.Count &&
-                CampusDelivery.OptionalScenes().Length==13 && CampusServices.At(0).Allows(CampusMode.Duo) &&
+            Check(CampusServices.Count==17 && CampusServices.Count==CampusDoor.Scenes.Count &&
+                CampusDelivery.OptionalScenes().Length==14 && CampusServices.At(0).Allows(CampusMode.Duo) &&
                 !CampusServices.At(2).Allows(CampusMode.Story),"shipped services");
             for (int i=0;i<CampusServices.Count;i++)
                 Check(CampusServices.At(i).scene==CampusDoor.Scenes[i] && CampusServices.Select(i),
                     "load "+CampusDoor.Scenes[i]);
+            var sufe=CampusSheet.Read("Sufe");
+            Check(sufe.total==25 && sufe.sites.Length==120 && sufe.edition==2 &&
+                Array.FindAll(sufe.sites,s=>s.form=="dorm").Length==30 &&
+                Array.Exists(sufe.sites,s=>s.id=="Computing") &&
+                Array.Exists(sufe.sites,s=>s.id=="GradWorks" && !s.Open) &&
+                Array.Exists(sufe.sites,s=>s.id=="Library" && s.Collectible),"SUFE welcome route");
+            var sufeIndex=Array.FindIndex(CampusCatalog.Stock.services,s=>s.scene=="Sufe");
+            var sufePath=Path.Combine(root,"Services",CampusServices.At(sufeIndex).path);
+            string fullSufe=File.ReadAllText(sufePath);
+            var v1=JsonUtility.FromJson<EntrancePack>(fullSufe);
+            v1.edition=1;
+            Array.Resize(ref v1.sites,62);
+            v1.sites[0].title="Local gate";
+            string older=JsonUtility.ToJson(v1);
+            LocalRecords.Write(sufePath,older);
+            Check(CampusServices.Select(sufeIndex),"open SUFE edition 1");
+            var expanded=CampusServices.Take("Sufe");
+            Check(expanded.sites.Length==120 && expanded.sites[0].title=="Local gate" &&
+                expanded.total==25 && File.ReadAllText(sufePath)==older,"preserve local SUFE captions");
+            LocalRecords.Write(sufePath,fullSufe);
             int ncut=Array.FindIndex(CampusCatalog.Stock.services,s=>s.scene==CampusDoor.Ncut);
             var source=Path.Combine(root,"Services",CampusServices.At(ncut).path);
             var currentPack=File.ReadAllText(source);

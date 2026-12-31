@@ -240,9 +240,10 @@ internal static class CampusServices
                 return true;
             }
             var sheet=CampusSheet.Read(service.scene);
-            // NCUT editions append destinations. Only extend a known older layout
+            // NCUT and SUFE editions append destinations. Only extend a known older layout
             // in memory, preserving local text and the normal ID validation below.
-            if (service.scene==CampusDoor.Ncut && pack.edition<sheet.edition &&
+            if (service.scene=="Sufe" && sheet.edition==2 && pack.edition==1 && pack.sites?.Length==62 ||
+                service.scene==CampusDoor.Ncut && pack.edition<sheet.edition &&
                 (pack.edition,pack.sites?.Length) is (1,5) or (2,11) or (3,17) or (4,27) or (5,40) or (6,56) or (7,68))
             {
                 int existing=pack.sites.Length;

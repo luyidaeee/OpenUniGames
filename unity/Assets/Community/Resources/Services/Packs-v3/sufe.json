@@ -1,0 +1,729 @@
+{
+  "schema": 1,
+  "service": "sufe",
+  "scene": "Sufe",
+  "branch": "campus/sufe",
+  "edition": 2,
+  "sites": [
+    {
+      "id": "Guoding",
+      "title": "国定路 777 号",
+      "note": "沿着树影往里走。进门先遇见一池天光，池子背后停着一艘不会离岸的船。",
+      "caption": "上海财经大学"
+    },
+    {
+      "id": "RoundPool",
+      "title": "门前水池",
+      "note": "一条纸船在池里兜圈。最窄的地方，也够它调转船头。",
+      "caption": ""
+    },
+    {
+      "id": "Yuheng",
+      "title": "育衡楼",
+      "note": "抬头看楼的两翼，像一艘迎面驶来的巨轮。这里曾经是图书馆。旧借书卡的下一站，在武川路。",
+      "caption": ""
+    },
+    {
+      "id": "Red",
+      "title": "红瓦楼",
+      "note": "风翻过瓦脊，纸屋顶露出一道米白的切边。退到草地上，整排窗才装得进镜头。",
+      "caption": ""
+    },
+    {
+      "id": "Arts",
+      "title": "学生艺术中心",
+      "note": "舞台刚刚散场，门缝里挤出最后一束光。有人把节目单折成扇子，递给站在旁边的人。",
+      "caption": ""
+    },
+    {
+      "id": "First",
+      "title": "第一教学楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Second",
+      "title": "第二教学楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthHall",
+      "title": "教技中心 · 网络信息中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthOffice",
+      "title": "车库",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Admin",
+      "title": "行政大楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Grove",
+      "title": "林间小径",
+      "note": "晴天才看得见的一把算盘，日光是算珠，树影是横梁。",
+      "caption": ""
+    },
+    {
+      "id": "Law",
+      "title": "法学院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Reading",
+      "title": "研究生院 · 国际交流与合作处",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Music",
+      "title": "浴室 · 理发室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "FirstMeal",
+      "title": "第一食堂 · 教工餐厅",
+      "note": "第一块托盘划过桌面，半张借书卡滑了出来。背面写着，别把晚饭也排成一节课。",
+      "caption": ""
+    },
+    {
+      "id": "SecondMeal",
+      "title": "第二食堂",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Court",
+      "title": "网球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Creek",
+      "title": "水杉岸",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NewGym",
+      "title": "新体育馆",
+      "note": "把屋顶折成一排白色的肋骨。脚步放轻，还有球落地的回声。",
+      "caption": ""
+    },
+    {
+      "id": "Plaza",
+      "title": "体育馆广场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthLane",
+      "title": "20号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Garden",
+      "title": "北园",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "ThreeMeal",
+      "title": "第三食堂",
+      "note": "两双筷子敲着同一张餐桌。窗外那条斜斜的小路，把午后分成了两截。",
+      "caption": ""
+    },
+    {
+      "id": "EastYard",
+      "title": "19号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Wuchuan",
+      "title": "武川路 111 号",
+      "note": "从这道门进来，朝围挡拐个弯。书脊一样的窗格一直排到路的另一头。",
+      "caption": ""
+    },
+    {
+      "id": "Library",
+      "title": "英贤图书馆",
+      "note": "从育衡楼到英贤，换了一个还书的地方。把借书卡翻过来，上一位读者和你坐过同一张桌子。",
+      "caption": ""
+    },
+    {
+      "id": "GradWorks",
+      "title": "研究生大楼（在建）",
+      "note": "围挡挡住了近路，沿着外边绕行。有人把从前这片草地上的合影夹进了迎新手册。",
+      "caption": ""
+    },
+    {
+      "id": "Stadium",
+      "title": "风雨操场",
+      "note": "一阵雨把跑步的人都赶进来。有人把湿伞排成一列，像一张涨跌不一的柱状图。",
+      "caption": ""
+    },
+    {
+      "id": "Fourth",
+      "title": "第四教学楼",
+      "note": "铃响了。楼前那条斜路忽然涌出好多自行车，等它们过去，香樟叶又落了一地。",
+      "caption": ""
+    },
+    {
+      "id": "FourthMeal",
+      "title": "第四食堂",
+      "note": "有人排队买晚饭，有人在窗口找同桌。赶在这一锅卖完前，留出两只碗。",
+      "caption": ""
+    },
+    {
+      "id": "Economy",
+      "title": "经济学院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Shuttle",
+      "title": "羽毛球馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Hoops",
+      "title": "排球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Account",
+      "title": "会计学院楼",
+      "note": "一页账本的左右两栏都对上了。夹在中间的银杏叶，该记在哪一边呢？",
+      "caption": ""
+    },
+    {
+      "id": "Pond",
+      "title": "曲水花园",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Venture",
+      "title": "创业中心 · 合作发展处 · 创业学院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Pool",
+      "title": "体育馆游泳池",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Exchange",
+      "title": "学术交流中心",
+      "note": "出门碰上武东路的晚霞。把胸牌翻过来，记下一句今天没来得及问的话。",
+      "caption": ""
+    },
+    {
+      "id": "WudongWest",
+      "title": "武东路 288 号",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Wudong",
+      "title": "武东路 100 号",
+      "note": "进门右手的跑道上有人在等发令。左手那条路，一直通往图书馆的灯。",
+      "caption": ""
+    },
+    {
+      "id": "Track",
+      "title": "田径运动场",
+      "note": "在最外圈多走几步，把一整天没想通的那道题留在弯道上。",
+      "caption": ""
+    },
+    {
+      "id": "Courts",
+      "title": "球场边",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NingyuanA",
+      "title": "宁远楼 A",
+      "note": "A 楼和 B 楼门前的脚步声总是隔着半拍。绕到背面，能从树缝里看见操场。",
+      "caption": ""
+    },
+    {
+      "id": "NingyuanB",
+      "title": "宁远楼 B",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Birch",
+      "title": "林下长椅",
+      "note": "长椅这一头晒到太阳，另一头还留在树荫里。刚好够两种心情坐下。",
+      "caption": ""
+    },
+    {
+      "id": "Office",
+      "title": "教务处",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Stats",
+      "title": "统计学院楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Business",
+      "title": "商学院楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthHall",
+      "title": "第三教学楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Walk",
+      "title": "南园大道",
+      "note": "路旁纸树一层叠一层，跑过去像快速翻完一本秋天。",
+      "caption": ""
+    },
+    {
+      "id": "Alumni",
+      "title": "同济楼 · 人文学院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Faculty",
+      "title": "教工之家 · 教师发展中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "GymLane",
+      "title": "跑道西廊",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Welcome",
+      "title": "武川路志愿者站",
+      "note": "站牌下摊着一张被折得柔软的迎新地图。两个第一次来的人，凑出了一条走对的路。",
+      "caption": ""
+    },
+    {
+      "id": "Baggage",
+      "title": "行李提取处",
+      "note": "箱子上一模一样的红丝带，只能靠那张写着家乡的小纸条分辨。",
+      "caption": ""
+    },
+    {
+      "id": "Books",
+      "title": "星时书店",
+      "note": "没人认领的书签上，写着一个还没想好结尾的故事。",
+      "caption": ""
+    },
+    {
+      "id": "EastGate",
+      "title": "国定路东门服务站",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "GradGate",
+      "title": "武川路迎新路口",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Finance",
+      "title": "金融学院楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Basket",
+      "title": "篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Eighteen",
+      "title": "18号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Student",
+      "title": "学生中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DataScience",
+      "title": "统计与数据科学学院楼",
+      "note": "",
+      "caption": "统计与数据科学学院"
+    },
+    {
+      "id": "InfoMgmt",
+      "title": "信息管理与工程学院楼",
+      "note": "",
+      "caption": "信息管理与工程学院"
+    },
+    {
+      "id": "Computing",
+      "title": "计算机与人工智能学院楼",
+      "note": "",
+      "caption": "计算机与人工智能学院"
+    },
+    {
+      "id": "Dorm01",
+      "title": "第一宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm02",
+      "title": "第二宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm03S",
+      "title": "南三宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm03N",
+      "title": "北三宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm04S",
+      "title": "南四宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm04N",
+      "title": "北四宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm05",
+      "title": "第五宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm06",
+      "title": "第六宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm07",
+      "title": "第七宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm08",
+      "title": "第八宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm09",
+      "title": "第九宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm10",
+      "title": "第十宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm11",
+      "title": "十一宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm11W",
+      "title": "十一西宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm12",
+      "title": "12号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm13",
+      "title": "13号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm14",
+      "title": "14号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm15",
+      "title": "15号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm16",
+      "title": "16号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm17",
+      "title": "17号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm21",
+      "title": "21号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm22",
+      "title": "22号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm23",
+      "title": "23号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm24",
+      "title": "24号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm25",
+      "title": "25号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm26",
+      "title": "26号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dorm27",
+      "title": "27号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "FinancePublic",
+      "title": "凤凰楼 · 财税投资学院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "AccountingAnnex",
+      "title": "会计学院辅楼 · 高级会计审计学院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Marxism",
+      "title": "马克思主义学院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestCourts",
+      "title": "西区球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SportDept",
+      "title": "体育教学部",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Culture",
+      "title": "国际文化交流学院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Guard",
+      "title": "保卫部办公楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Post",
+      "title": "快递与后勤办公楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Education",
+      "title": "教技中心大楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dining6",
+      "title": "第六食堂",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "LectureEast",
+      "title": "阶梯教室（东区）",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Museum",
+      "title": "商学博物馆 · 校史馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Archive",
+      "title": "档案馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Clinic",
+      "title": "医疗健康服务中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Counsel",
+      "title": "心理健康教育中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Payment",
+      "title": "财务处 · 学生缴费受理处",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Textbook",
+      "title": "教材中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Parcel",
+      "title": "快递中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Research",
+      "title": "科研实验楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Digital",
+      "title": "数字经济学院 · 前沿交叉研究院",
+      "note": "",
+      "caption": "数字经济学院"
+    },
+    {
+      "id": "Youth",
+      "title": "团委 · 招生就业处",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Media",
+      "title": "新闻与社会高等研究院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "LectureSouth",
+      "title": "阶梯教室（南区）",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Retired",
+      "title": "离退休处办公室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Fitness",
+      "title": "体测中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Languages",
+      "title": "外国语学院 · 数学学院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Public",
+      "title": "公共管理学院 · 匡时书院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Sanmen",
+      "title": "往三门路研究生公寓",
+      "note": "",
+      "caption": "往三门路研究生公寓"
+    }
+  ]
+}

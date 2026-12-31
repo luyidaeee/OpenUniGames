@@ -81,6 +81,8 @@ public sealed partial class CampusVisit
                     else EventPage();
                     break;
                 case Page.Pause: Pause(); break;
+                case Page.SufeViews: DrawSufeView(); break;
+                case Page.SufeDay: DrawDay(); break;
                 case Page.Recess: recess.Draw(); break;
             }
         }
@@ -154,6 +156,12 @@ public sealed partial class CampusVisit
         if (sheet.UnderDeck(Here)) title=sheet.name==CampusDoor.GdutDongfeng ? W.huanshi :
             sheet.name==CampusDoor.ScutDxc ? W.dxcUnderpass : W.underpass;
         else if (room==null && AtDoor) title+="   ·   "+W.enter;
+        if (gallery && !voyage.Riding && room==null)
+        {
+            var portal=ClosestPortal;
+            if ((Here-Landing(portal)).sqrMagnitude<25)
+                title=portal==westPortal ? "武川通道 · 武川侧" : "武川通道 · 国定侧";
+        }
         string campus=sheet.title;
         var box=new Rect(24,22,Min(414,145+title.Length*18),44);
         ui.Tab(box,stock);
@@ -176,6 +184,15 @@ public sealed partial class CampusVisit
         CampusDoor.PaintTab(ui);
         rig.LookMode.Badge(ui,voyage.Riding);
         desk.DrawMode(entered);
+        if (CanSeeDay)
+        {
+            ui.Button("9   上财一日账本",DayBookTab,false,16);
+            ui.Button("8   建筑导览",ViewTab,false,16);
+            ui.Button("0   毕业亮灯",LightTab,true,16);
+            ui.Button("6   静思园 · 绿叶街",LaneTab,false,16);
+            ui.Button("5   一教 · 二教连廊",TeachingTab,false,16);
+            if (gallery) ui.Button("7   武川通道",PassageTab,false,16);
+        }
         if (ShowRecess) recess.Badge(AtGame,goingToGame,Here,eye);
         if (sheet.directory!=null && !voyage.Riding) DirectoryHud();
         if (sheet.guide!=null && !voyage.Riding) ScutDirectoryHud();

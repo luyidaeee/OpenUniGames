@@ -23,7 +23,7 @@ public sealed partial class CampusVisit : MonoBehaviour
 
     readonly Wardrobe wardrobe=new();
     CampusSupper supper;
-    enum Page { Walking, Supper, Outfit, Map, Reading, Floors, Activities, Event, ActivityDone, Album, Campuses, Travel, Pause, Leaving, ScutAlbum, ScutShuttle, Recess }
+    enum Page { Walking, Supper, Outfit, Map, Reading, Floors, Activities, Event, ActivityDone, Album, Campuses, Travel, Pause, Leaving, ScutAlbum, ScutShuttle, Recess, SufeDay, SufeViews }
     CampusSheet sheet;
     CampusWalk spec;
     CampusArchive archive;
@@ -123,6 +123,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         voyage=new ExploreVoyage(transform,trail,sky,null,flight,pass,Tell,sound.Turn,sound.Lift);
         desk=new TravelDesk(ui,pass,voyage);
         supper=new CampusSupper(transform,eye,trail,sheet);
+        BindSufeDay();
         recess=RecessGame.Bind(sheet,ui,sound);
         voyage.Resume(Data.passage,sheet.edition==Data.edition);
         trim=new EntranceDetails(settings.trimRange);
@@ -164,7 +165,49 @@ public sealed partial class CampusVisit : MonoBehaviour
                 print.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
                 print.receiveShadows=false;
             }
-            var signInk=(sheet.name==CampusDoor.ScutGzic && board.name=="Plate_SouthGate") ||
+            if (sheet.name=="Sufe" && board.name=="Plate_Library")
+            {
+                // Separate raised letters over a smaller line of capitals.
+                Print(text,.107f,.445f,"192f43");
+                Print("Y I N G   X I A N   L I B R A R Y",-.222f,.155f,"223849");
+                return;
+            }
+            if (sheet.name=="Sufe" && (board.name is "Plate_Stats" or "Plate_DataScience"))
+            {
+                float spacing=size.y*.85f/text.Length;
+                for (int i=0;i<text.Length;i++)
+                    Print(text[i].ToString(),spacing*((text.Length-1)*.5f-i),Min(.301f,.92f*spacing),"fff0d7");
+                return;
+            }
+            if (sheet.name=="Sufe" && (board.name is "Plate_InfoMgmt" or "Plate_Computing" or "Plate_SouthHall"))
+            {
+                Print(text,.01f,board.name=="Plate_SouthHall" ? .459f : .411f,
+                    board.name=="Plate_Computing" ? "142f69" : "2a2829");
+                return;
+            }
+            if (sheet.name=="Sufe" && (board.name is "Plate_First" or "Plate_Second"))
+            {
+                var name=string.Join("  ",text.ToCharArray());
+                Print(name,-.029f,.621f,"66371e");
+                front-=.008f;
+                Print(name,.021f,.621f,"bc702e");
+                return;
+            }
+            if (sheet.name=="Sufe" && board.name=="Plate_FirstMeal")
+            {
+                Print("绿 叶 餐 厅",.01f,.412f,"ffedbe");
+                return;
+            }
+            if (sheet.name=="Sufe" && board.name=="Plate_Arts")
+            {
+                Print(text,.006f,.302f,"fff5dc");
+                return;
+            }
+            // Guoding has vertical lettering on the north wall. Yuheng's name
+            // sits on the pale spandrel between two rows of windows.
+            bool darkLetters=sheet.name=="Sufe" && (board.name is "Plate_Guoding" or "Plate_Yuheng");
+            var signInk=darkLetters ? "392d27" :
+                (sheet.name==CampusDoor.ScutGzic && board.name=="Plate_SouthGate") ||
                 board.name is "Plate_EastArch" or "Inscription_GzicSouth" ? "51483e" :
                 board.name=="Inscription_GzicCafe" ? "3b231a" : Cream;
             if (size.y>size.x)
@@ -172,10 +215,10 @@ public sealed partial class CampusVisit : MonoBehaviour
                 // Rectangular tablets and facade banners center vertically;
                 // leave extra headroom for tapered stone boulders elsewhere.
                 float step=size.y*.73f/Max(1,text.Length);
-                float top=sheet.name is CampusDoor.YnuDonglu or CampusDoor.GdutLongdong ? .365f : .276f;
+                float top=darkLetters || sheet.name is CampusDoor.YnuDonglu or CampusDoor.GdutLongdong ? .365f : .276f;
                 float glyph=Min(step*.9f,size.x*.68f);
                 for (int i=0;i<text.Length;i++)
-                    Print(text[i].ToString(),size.y*top-(i+.5f)*step,glyph,board.name=="Inscription_GcFalls"?"ffe090":"932c23");
+                    Print(text[i].ToString(),size.y*top-(i+.5f)*step,glyph,darkLetters ? signInk : board.name=="Inscription_GcFalls"?"ffe090":"932c23");
                 return;
             }
             Print(text,.007f,Min(size.y*.62f,(size.x-.31f)/Max(1,text.Length)),signInk);
@@ -207,15 +250,73 @@ public sealed partial class CampusVisit : MonoBehaviour
             for (int n=1; halls.Find($"Plate_{site.id}_Wing{n}",out var wing); n++)
                 Write(wing,site.Label);
         }
+        if (sheet.name=="Sufe" && halls.Find("YingxianStone",out var stone))
+        {
+            Label(stone,"图 书 馆",.423f,.737f,-.359f,.378f,"782f27");
+            // A pale courtyard reflects skylight into the north-facing reveals.
+            var fill=new MaterialPropertyBlock();
+            fill.SetFloat("_RoomLight",1.06f);
+            foreach (var part in new[]{"YingxianStonework","Plate_Library","Arts","Plate_Computing","Plate_InfoMgmt",
+                "Plate_SouthHall","ComputingEntrance","InfoMgmtEntrance","SouthHallEntrance","DataScienceArcade",
+                "Dorm27Lobby","Plate_Dorm27","WuchuanPassage","Dorm27Face0","Dorm27Face90"})
+                if (halls.Find(part,out var facade))
+                    facade.GetComponent<MeshRenderer>().SetPropertyBlock(fill);
+        }
+        if (sheet.name=="Sufe")
+        {
+            SetUpPassage();
+            halls.Find("JingsiTail",out sufeTail);
+            if (halls.Find("JingsiGate",out var gate))
+                Label(gate,"静 思 园",0,2.776f,-.832f,.39f,"fff5d8");
+            if (halls.Find("EastSecondFloorLink",out var link))
+            {
+                Label(link,"第一教学楼",3.149f,2.208f,0,.141f,"fff7dd").localRotation=Quaternion.Euler(0,90,0);
+                Label(link,"第二教学楼",-3.149f,2.208f,0,.141f,"fff7dd").localRotation=Quaternion.Euler(0,-90,0);
+            }
+            if (halls.Find("GreenLeafSign",out var street))
+            {
+                Label(street,"绿叶步行街",0,1.706f,-.084f,.257f,"fff6dc");
+                Label(street,"GREEN LEAF WALK",0,1.382f,-.084f,.111f,"ffdb88");
+            }
+            string[] booths={"旧书交换","周五读书角","毕业义卖","绿叶书市","好书漂流"};
+            for (int i=0;i<booths.Length;i++)
+                if (halls.Find("LeafBooth"+i,out var stall))
+                    Label(stall,booths[i],0,2.149f,-.964f,.133f,i is 1 or 3 ? "fff7df" : "813932");
+        }
+        if (sheet.name=="Sufe" && halls.Find("WuchuanPassage",out var passage))
+        {
+            Label(passage,"18",-1.492f,2.849f,-.581f,.229f,"fffdf8");
+            Label(passage,"武川路校区",-.485f,2.958f,-.563f,.192f,"fffef1");
+            Label(passage,"Wuchuan Road Campus",-.485f,2.737f,-.563f,.104f,"efeadd");
+            Label(passage,"地铁",.974f,2.958f,-.563f,.192f,"fffef1");
+            Label(passage,"Subway",.974f,2.737f,-.563f,.123f,"efeadd");
+        }
+        if (sheet.name=="Sufe" && halls.Find("SufeGraduation",out var stand))
+        {
+            Label(stand,"岁 月 如 歌",0,.893f,-.092f,.8f,"ffcd78");
+            Label(stand,"上海财经大学　·　毕业季",0,.184f,-.345f,.156f,"fff6dc");
+        }
+        if (sheet.name=="Sufe" && halls.Find("ScaiWelcome",out var welcome))
+        {
+            Label(welcome,"I",-1.368f,1.213f,-.132f,.542f,"fffef5");
+            Label(welcome,"SCAI",.542f,1.213f,-.132f,.565f,"fffef5");
+            Label(welcome,"欢迎来到上财",0,.7f,-.14f,.235f,"233d78");
+            Label(welcome,"计算机与人工智能学院",0,.261f,-.319f,.163f,"fffef5");
+        }
+        if (sheet.name=="Sufe" && halls.Find("GuodingEnglish",out var gateText))
+            Label(gateText,"SHANGHAI UNIVERSITY OF FINANCE AND ECONOMICS",0,0,-.021f,.117f,"63513c");
         foreach (var label in W.signs)
             if (halls.Find("Inscription_"+label.name,out var sign) ||
                 gardens.Find("Inscription_"+label.name,out sign)) Write(sign,label.text);
         if (sheet.directory!=null) LetterDirectory();
     }
 
+    Transform sufeTail;
+
     void Update()
     {
         if (!ready || page==Page.Leaving) return;
+        if (sufeTail) sufeTail.localRotation=Quaternion.Euler(0,Mathf.Sin(Time.time*2.26f)*18,0);
         var keys=TouchDeck.Keys;
         var mouse=TouchDeck.Pointer;
         StepVoiceBridge();
@@ -300,6 +401,8 @@ public sealed partial class CampusVisit : MonoBehaviour
                     keys.eKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame)) Turn(Page.Walking);
                 break;
             case Page.Pause: PauseInput(keys); break;
+            case Page.SufeViews: SufeViewInput(keys,mouse); break;
+            case Page.SufeDay: DayInput(keys); break;
             case Page.Recess: RecessInput(keys); break;
         }
         sound.Mix(Data.audio,Data.audio,Data.audio,room!=null,page!=Page.Walking,Time.unscaledDeltaTime);
@@ -356,6 +459,14 @@ public sealed partial class CampusVisit : MonoBehaviour
             map.Open(Here);
             until=0;
         }
+        if (page==Page.SufeViews && next!=page)
+        {
+            if (lighting) EndLights();
+            if (crossing) FinishPassage();
+            rig.Frame(Here,jump,room,nearest,voyage,1);
+            walker.Visible(!rig.LookMode.AtEye);
+            rig.LightWalker(walker);
+        }
         page=next;
         sound.Turn();
     }
@@ -387,6 +498,8 @@ public sealed partial class CampusVisit : MonoBehaviour
     void FaceRoad(float dt)
     {
         if (!followRoad || target==null || !trail.Moving || rig.LookMode.Enabled) return;
+        // SUFE keeps the player’s chosen bearing until the last few metres.
+        if (sufe!=null && (Here-target.Door).sqrMagnitude>=81) return;
         var forward=trail.Heading;
         if (forward.sqrMagnitude<.0001f) return;
         // Start turning several strides before arrival so the entrance stays in view.
@@ -410,7 +523,7 @@ public sealed partial class CampusVisit : MonoBehaviour
             if (!trail.Aim(site.Door)) { Tell(W.blocked); return; }
         }
         goingToGame=false;
-        followRoad=!voyage.Riding && sheet.name==CampusDoor.Ncut;
+        followRoad=!voyage.Riding && (sheet.name==CampusDoor.Ncut || sufe!=null);
         target=site;
         until=0;
         Turn(Page.Walking);
@@ -494,6 +607,7 @@ public sealed partial class CampusVisit : MonoBehaviour
                 return;
             }
         }
+        if (OpenSufeViews(k,hudMouse) || OpenDay(k,hudMouse)) return;
         if (RequestRecess(k,hudMouse)) return;
         if(supper.Request(ui,k,mouse))
         {
@@ -843,6 +957,7 @@ public sealed partial class CampusVisit : MonoBehaviour
     void ApplyVoiceAction(string action)
     {
         if (string.IsNullOrWhiteSpace(action)) return;
+        if (page is Page.SufeDay or Page.SufeViews) { if (action=="pause_or_back") Turn(Page.Walking); return; }
         if (page==Page.Recess) { if (action=="pause_or_back") recess.Pause(); return; }
         switch (action)
         {
@@ -1084,6 +1199,8 @@ public sealed partial class CampusVisit : MonoBehaviour
 
     void OnDestroy()
     {
+        lightArt?.Dispose();
+        if (galleryInk) Destroy(galleryInk);
         ScutClosePreview();
         diyWorkshop?.Dispose();
         ClearPrint();
